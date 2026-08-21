@@ -1,5 +1,5 @@
 ## Advanced Payment System Interview Questions
-1. Idempotency & duplicate payments
+# 1. Idempotency & duplicate payments
 * How would you guarantee that a customer is never charged twice if the client retries the request?
 * Where would you store the idempotency key?
 * What happens if two requests with the same idempotency key arrive concurrently?
@@ -12,7 +12,7 @@
 Follow-up:
 * Design an idempotency mechanism that works correctly across multiple application servers.
 
-2. Payment provider failures
+# 2. Payment provider failures
 * The PSP times out. How do you know whether the customer was charged?
 * Would you retry the payment after a timeout?
 * What's the difference between:
@@ -27,7 +27,7 @@ Follow-up:
 * What if the webhook arrives multiple times?
 * What if the webhook arrives before your payment record exists?
 
-3. Distributed transactions
+# 3. Distributed transactions
 You have:
     Payment DB
        +
@@ -49,7 +49,7 @@ You have:
     DB commit → FAIL
 * How would you make event processing at least once but still avoid duplicate financial transactions?
 
-4. Payment state machine
+# 4. Payment state machine
 * Design the complete payment state machine.
 
 For example:
@@ -73,7 +73,7 @@ Then the interviewer may ask:
 * Would you use optimistic locking or pessimistic locking?
 * How would you handle a payment stuck in PROCESSING for 24 hours?
 
-5. Ledger & financial correctness
+# 5. Ledger & financial correctness
 
 This is where advanced interviews often become difficult.
 
@@ -89,10 +89,10 @@ This is where advanced interviews often become difficult.
 * How would you detect if the ledger has become corrupted?
 * How would you handle currency conversion?
 
-A good follow-up scenario:
+A good follow-up # Scenario:
 * Customer pays ₹1,000. PSP charges ₹20 fee. Merchant should receive ₹980. Show the double-entry ledger entries.
 
-6. Concurrency
+# 6. Concurrency
 * Two refund requests arrive simultaneously for a ₹1,000 payment:
     Refund #1 → ₹700
     Refund #2 → ₹700
@@ -109,7 +109,7 @@ or optimistic locking?
 * Can Redis locks solve this problem?
 * What happens if the Redis lock expires while the operation is still running?
 
-7. Webhooks
+# 7. Webhooks
 * Why are webhooks necessary if we already have synchronous APIs?
 * How do you authenticate a webhook?
 * How do you prevent replay attacks?
@@ -128,7 +128,7 @@ B arrives after A.
 
 * What should happen?
 
-8. Exactly-once processing
+# 8. Exactly-once processing
 * Does Kafka provide exactly-once payment processing?
 * What's the difference between:
     at-most-once
@@ -148,7 +148,7 @@ A strong answer usually involves:
        +
     Transactional state transition
 
-9. Database design
+# 9. Database design
 * Why would you choose PostgreSQL/MySQL over Cassandra for payment transactions?
 * Which tables require strong consistency?
 * Which data can eventually be consistent?
@@ -159,7 +159,7 @@ A strong answer usually involves:
 * How would you prevent hot partitions?
 * How would you perform schema migrations on a payment database without downtime?
 
-10. High availability & disaster recovery
+# 10. High availability & disaster recovery
 * Your primary payment DB goes down during a transaction. What happens?
 * How would you design multi-region payment processing?
 * Would you use active-active or active-passive?
@@ -169,7 +169,7 @@ A strong answer usually involves:
 * How would you recover after losing an entire database region?
 * How would you verify that recovered financial data is correct?
 
-11. Multi-PSP architecture
+# 11. Multi-PSP architecture
 
 Suppose you support:
 
@@ -192,7 +192,7 @@ PSP C
     cost
     PSP availability
 
-12. Fraud & risk
+# 12. Fraud & risk
 * Where does the fraud service sit in the payment flow?
 * Should fraud checking be synchronous or asynchronous?
 * What happens if the fraud service is unavailable?
@@ -212,7 +212,7 @@ For example:
 * How would you prevent fraud checks from adding 500 ms to every payment?
 * How would you handle false positives?
 
-13. Security
+# 13. Security
 * Why shouldn't your backend store raw card numbers?
 * What is tokenization?
 * What parts of the system fall under PCI-DSS scope?
@@ -222,7 +222,7 @@ For example:
 * How would you detect suspicious API activity?
 * How would you protect payment APIs against replay attacks?
 
-14. Scaling scenario
+# 14. Scaling # Scenario
 
 The interviewer may suddenly say:
 Your system currently processes 1,000 TPS, but tomorrow you expect 100,000 TPS. What changes?
@@ -259,20 +259,20 @@ Then expect questions about:
 *   database sharding
 *   asynchronous processing
 
-15. Very difficult scenario questions
+# 15. Very difficult # Scenario questions
 
 * These are excellent Staff/Principal-level interview questions.
 
-Scenario 1 — Timeout
+# Scenario 1 — Timeout
 * You send a ₹10,000 payment to the PSP. The PSP charges the customer successfully, but your API times out. Your database has PROCESSING. What happens next?
 
-Scenario 2 — Duplicate request
+# Scenario 2 — Duplicate request
 * Two identical requests arrive at exactly the same millisecond on different servers. How do you guarantee only one payment is created?
 
-Scenario 3 — Duplicate refund
+# Scenario 3 — Duplicate refund
 * A merchant sends two refund requests for ₹500 against a ₹500 payment. Both requests reach different servers simultaneously. Design the solution.
 
-Scenario 4 — Out-of-order events
+# Scenario 4 — Out-of-order events
 * You receive:
     PAYMENT_CAPTURED
     PAYMENT_AUTHORIZED
@@ -280,13 +280,13 @@ Scenario 4 — Out-of-order events
 
     in that order. How does your system process them safely?
 
-Scenario 5 — Database failure
+# Scenario 5 — Database failure
 * PSP returns SUCCESS, but your database crashes before you save the result. How do you recover?
 
-Scenario 6 — Kafka failure
+# Scenario 6 — Kafka failure
 * Payment is successfully captured, DB is updated, but Kafka is unavailable. How do you ensure downstream services eventually receive the event?
 
-Scenario 7 — PSP inconsistency
+# Scenario 7 — PSP inconsistency
 * Your database says:
 
     payment_id = 123
@@ -298,12 +298,12 @@ Scenario 7 — PSP inconsistency
 
     Which one is correct, and how do you resolve it?
 
-Scenario 8 — Multi-region
+# Scenario 8 — Multi-region
 * A user submits a payment in India. Region A becomes unavailable immediately after sending the payment to the PSP. Region B receives the retry. How do you prevent a double charge?
 
-Scenario 9 — Ledger mismatch
+# Scenario 9 — Ledger mismatch
 * Your payment table says ₹10 crore was collected today, but the ledger says ₹9.99 crore. How would you detect, investigate, and repair the discrepancy?
 
-Scenario 10 — PSP outage
+# Scenario 10 — PSP outage
 * PSP A has a 30% failure rate. Should you automatically send failed transactions to PSP B?
 The expected discussion is not simply "yes." You need to distinguish failures where the PSP definitely didn't process the payment from UNKNOWN outcomes where retrying could double-charge the customer.
